@@ -1,14 +1,9 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        count = {}
+        indexes = {}
         for i, x in enumerate(nums):
-            if x not in count:
-                count[x] = [i]
-            else:
-                count[x].append(i)
+            indexes[x] = i
         for i, x in enumerate(nums):
             potential = target - x
-            if (potential in count):
-                if count[potential][0] != i:
-                    return [i, count[potential][0]]
-        
+            if potential in indexes and indexes[potential] != i:
+                return [i, indexes[potential]]

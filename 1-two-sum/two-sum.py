@@ -1,9 +1,10 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        indexes = {}
-        for i, x in enumerate(nums):
-            indexes[x] = i
-        for i, x in enumerate(nums):
-            potential = target - x
-            if potential in indexes and indexes[potential] != i:
-                return [i, indexes[potential]]
+        pos_dict = {}
+        for pos, val in enumerate(nums):
+            if val not in pos_dict:
+                pos_dict[val] = pos 
+        for pos, val in enumerate(nums):
+            potential = target - val 
+            if (potential) in pos_dict and pos_dict[potential] != pos:
+                return ([pos, pos_dict[potential]])
